@@ -1,67 +1,62 @@
 # MicroDuck Flutter App
 
-当前手机 App 的主实现。界面、输入、原生 HTTP 和本地网格均由 Flutter / Dart 实现，不使用 WebView。本目录为 `hello-microduck` 仓库内统一的手机 App（iOS / Android）主源码目录；原独立仓库 `microduck-mobile` 已停用，后续改动均在本仓库维护与推送。
+> Unofficial English translation of the original. [中文原文](./README.zh-CN.md)
 
-## 页面
+This is the main implementation of the current mobile app. The UI, input, native HTTP, and the local mesh are all implemented in Flutter / Dart. It does not use a WebView. This directory is the unified mobile app (iOS / Android) main source directory in the `hello-microduck` repository. The original standalone repository `microduck-mobile` has been retired. All future changes are maintained and pushed in this repository.
 
-- 控制：顶部状态 + 电量（`robot.health` 的 battery，固件按舵机总线电压换算）+ 3D 模型（跟随 `/stream` 推送的实时关节角，帧间平滑）+ 左下主控温度（`cpu_temp_c`）。动作条和「动作」面板读自机器人技能表（`/skills` → `robot.skills`），包括主控上导入的 `.onnx` 动作；面板里长按进入排序模式，顺序存在本机。中间按钮等同手柄 Start：卸力 → 站起（`robot.init`）→ 开始行走（`robot.enable`）→ 停止行走。行走 / 轮滑为两段式切换，切换前确认轮滑鞋。头部模式下可选摇杆幅度（小 / 中 / 大）。「卸力」每次弹窗确认。
-- 标定：点「标定」→ 确认（会先卸力）→ 切到标定模式后才进入。3D 模型仰躺、头下垫书、侧视（头在左），可切换“实时 / 零位参考”；右腿 / 头部 / 左腿三个标签，点舵机或模型部件会高亮该舵机。「设为零位」按官方模型预填关节限位。「完成标定」确认后切回运动模式。
-- 连接：扫描附近的 MicroDuck 并完成蓝牙配对后，点「进入机器人控制」。需要摇杆或标定时，可先设置 Wi-Fi 或手机热点，让手机和机器人在同一网络。直接输入局域网地址时，SSH 端口默认 `22`，可按机器人配置修改。
-- 蓝牙模式主页：状态 / 电量（`robot.health`）、站起（`robot.init`）、启动 / 停用策略（`robot.enable`）、动作表与执行、重启舵机。固件规定不能走蓝牙的（摇杆、叫声、卸力、关机、行走 / 轮滑切换、标定）置灰并说明替代做法。
-- 传感器：水平仪（IMU）、雷达（ToF 8×8）；摄像头小窗可放大查看 WebRTC 实时视频，每台机器的手机旋转角度单独记忆。
+## Pages
 
-连接方式（直接兼容 kissqy/Microduck-kissqy 固件自带的通道，机器人上不需要部署任何东西）：
+- Control: top status + battery (`battery` from `robot.health`, which the firmware converts from the servo bus voltage) + 3D model (follows the live joint angles pushed by `/stream`, smoothed between frames) + main controller temperature at the bottom left (`cpu_temp_c`). The action bar and the "Actions" panel are read from the robot's skill table (`/skills` → `robot.skills`), including `.onnx` actions imported on the main controller. In the panel, long-press to enter sort mode; the order is stored on the device. The center button works like the gamepad Start button: relax → stand up (`robot.init`) → start walking (`robot.enable`) → stop walking. Walk / wheel-skate is a two-step toggle, and you must confirm you are wearing wheel skates before switching. In head mode, you can choose the joystick amplitude (small / medium / large). Every "Relax" needs confirmation in a dialog.
+- Calibration: tap "Calibration" → confirm (this relaxes the robot first) → you only enter after switching to calibration mode. The 3D model lies on its back, with a book under its head, in side view (head on the left). You can switch between "Live" and "Zero reference". There are three tabs: right leg / head / left leg. Tapping a servo or a model part highlights that servo. "Set as zero" pre-fills the joint limits from the official model. "Finish calibration" switches back to motion mode after confirmation.
+- Connection: scan for nearby MicroDucks and complete Bluetooth pairing, then tap "Enter robot control". When you need the joystick or calibration, you can first set up Wi-Fi or a phone hotspot so that the phone and the robot are on the same network. When entering a LAN address directly, the SSH port defaults to `22`, and you can change it to match the robot's configuration.
+- Bluetooth-mode home page: status / battery (`robot.health`), stand up (`robot.init`), start / stop policy (`robot.enable`), action table and execution, and restarting the servos. Functions that the firmware does not allow over Bluetooth (joystick, sound, relax, power off, walk / wheel-skate switching, calibration) are greyed out, with an explanation of alternatives.
+- Sensors: level (IMU), radar (ToF 8×8). The camera mini-window can be enlarged to view the live WebRTC video. The phone rotation angle is remembered separately for each robot.
 
-| 通道 | 固件服务 | 用途 |
+Connection methods (directly compatible with the built-in channels of the kissqy/Microduck-kissqy firmware; nothing needs to be deployed on the robot):
+
+| Channel | Firmware service | Purpose |
 |---|---|---|
-| 蓝牙 | btd | 发现、配对、配网（含手机热点）、状态、站起 / 策略、动作 |
-| WebRTC | mediad（ws://IP:8443，局域网不需外网） | 摇杆、3D 实时同步（robot.subscribe 20 Hz）、雷达、叫声、卸力、停止、关机、动作 |
-| SSH（radxa@IP，同 kissqy 中控） | robotd unix socket + service.sh | 标定（busStatus / busCommand）、切换运动 / 标定模式（sudo）、行走 / 轮滑切换 |
+| Bluetooth | btd | Discovery, pairing, network setup (including phone hotspot), status, stand up / policy, actions |
+| WebRTC | mediad (ws://IP:8443; no internet needed on the LAN) | Joystick, 3D live sync (robot.subscribe at 20 Hz), radar, sound, relax, stop, power off, actions |
+| SSH (radxa@IP, same as the kissqy controller) | robotd unix socket + service.sh | Calibration (busStatus / busCommand), switching motion / calibration mode (sudo), walk / wheel-skate switching |
 
-蓝牙配对后若手机能连到机器人 IP，会自动再连 WebRTC，全部功能解锁；只有蓝牙时按固件规定置灰。SSH 密码只在第一次标定或切换时询问，只存在内存里。`gateway/` 是旧的自建网关，App 已不再使用。
+After Bluetooth pairing, if the phone can reach the robot's IP, WebRTC connects automatically and all features unlock. With Bluetooth only, features the firmware disallows are greyed out. The SSH password is only asked for during the first calibration or mode switch, and is stored only in memory. `gateway/` is the old self-built gateway, which the app no longer uses.
 
-演示数据有明确标识。
+Demo data is clearly labeled.
 
 ## R3 V360
 
-- 通过局域网连上 V360 后，「控制」页提供自由探索、激光追踪和停止自主行为。启动追光前按原有流程启用行走并站稳；界面显示相机帧、光点和地面定位状态。固件报告抱起时，App 显示迈步暂停。
-- 在已有「行走 / 轮滑」切换入口继续使用原确认流程，自主行为结束后可换轮滑。
-- 打开任意传感器卡片，点传感器面板中的「M4」。通过带主机指纹校验的 SSH 读取 D1–D7 状态；补光写入使用固件的 `robot.flashlight`，读取到头部 IMU 帧时显示头部姿态和六轴数据。
-- 雷达只把具有有效状态码且有目标的分区作为距离。旧固件省略目标数时仍可读取其状态码和距离。
-- V360 以下固件继续使用原有连接和操控流程。手机视频画面可按 90° 旋转，主板像素标定由 Hello 摄像头页面保存。
+- After connecting to a V360 over the LAN, the "Control" page provides free exploration, laser tracking, and a stop for autonomous behavior. Before starting light tracking, follow the original procedure: enable walking and stand steady. The interface shows the camera frame, the light spot, and the ground localization status. When the firmware reports that the robot has been lifted, the app shows that stepping is paused.
+- Continue to use the original confirmation flow through the existing "Walk / wheel-skate" switch. After autonomous behavior ends, you can switch to wheel-skating.
+- Open any sensor card and tap "M4" in the sensor panel. This reads the D1–D7 status over SSH, with host fingerprint verification. Fill-light writes use the firmware's `robot.flashlight`. When a head IMU frame is received, the head pose and six-axis data are shown.
+- The radar only treats zones with a valid status code and a target as a distance. Older firmware that omits the target count can still have its status code and distance read.
+- Below V360, older firmware continues to use the original connection and control flow. The phone video picture can be rotated by 90°. The mainboard pixel calibration is saved on the Hello camera page.
 
-## iPhone 日常使用：安装 Release
+## iPhone daily use: install the Release
 
-> 部署前必读：[docs/iOS真机部署注意事项.md](docs/iOS真机部署注意事项.md)
+> Read before deploying: [docs/iOS真机部署注意事项.md](docs/iOS真机部署注意事项.md)
 
-若从桌面打开显示 “In iOS 14+, debug mode Flutter apps can only be launched…” ，
-说明手机安装的是 Debug 包。日常使用需重新构建并覆盖安装 Release 包：
+If opening the app from the home screen shows "In iOS 14+, debug mode Flutter apps can only be launched…", the phone has the Debug build installed. For everyday use, rebuild and install the Release build over it:
 
 ```bash
 xcrun devicectl list devices
 bash scripts/install-ios-release.sh <设备UDID>
 ```
 
-暂时不连接手机时，可先生成已签名的 Release 产物：
+If the phone is not connected for now, you can first generate a signed Release product:
 
 ```bash
 bash scripts/install-ios-release.sh --build-only
-# 根据脚本输出的实际路径，稍后覆盖安装：
+# Once you know the actual path printed by the script, install over it later:
 xcrun devicectl device install app --device <设备UDID> <Release产物路径>
 ```
 
-脚本始终使用 `--release`，检查 AOT 产物、应用标识和签名。构建在
-`/private/tmp/microduck-mobile-release.*` 进行，避免 Documents 云同步目录
-附加 Finder 元数据导致签名失败；源码仍以当前项目为准。
-脚本还会保存 `build/releases/MicroDuck-iOS-Release.zip`。临时产物被清理后，
-可将压缩包解压到 `/private/tmp`，再用 `devicectl` 安装其中的 `Runner.app`。
-Flutter 不在 PATH 时，可设置 `FLUTTER_BIN=/path/to/flutter/bin/flutter`；
-脚本也会尝试复用 `ios/Flutter/Generated.xcconfig` 中的 SDK 路径。
+The script always uses `--release`, and checks the AOT output, the app identifier, and the signature. The build runs in `/private/tmp/microduck-mobile-release.*`. This avoids signing failures caused by Finder metadata that a cloud-synced Documents directory attaches. The source code is still whatever the current project says.
+The script also saves `build/releases/MicroDuck-iOS-Release.zip`. If the temporary output has been cleaned up, you can unzip the archive into `/private/tmp`, then use `devicectl` to install the `Runner.app` inside. If Flutter is not on your PATH, set `FLUTTER_BIN=/path/to/flutter/bin/flutter`. The script will also try to reuse the SDK path in `ios/Flutter/Generated.xcconfig`.
 
-覆盖安装保留同一应用的数据。开发签名的有效期取决于描述文件，Release 不延长签名有效期。
-安装后退出 App，再从桌面打开；断开 Mac 后重试，确认正常进入主界面。
+Installing over an existing app keeps the same app's data. Developer signing validity depends on the provisioning profile. A Release build does not extend the signing validity. After installing, quit the app and reopen it from the home screen. Disconnect the Mac and retry to confirm that the main screen opens normally.
 
-## 开发
+## Development
 
 ```bash
 flutter pub get
@@ -69,38 +64,38 @@ flutter test
 flutter run
 ```
 
-`flutter run` 默认会重新安装 Debug 包。调试结束后，重新执行上述 Release 安装脚本恢复日常版本。
+`flutter run` reinstalls the Debug build by default. After debugging, re-run the Release install script above to restore the everyday version.
 
-最初开发使用 Flutter stable 3.47.9；当前生成配置使用 3.50.0。
-2026-11-21 恢复的 SDK 位于 `/private/tmp/microduck-flutter-3.50.0`，使用方式：
+Initial development used Flutter stable 3.47.9. The current generated configuration uses 3.50.0.
+The SDK restored on 2026-11-21 is located at `/private/tmp/microduck-flutter-3.50.0`. To use it:
 
 ```bash
 FLUTTER_BIN=/private/tmp/microduck-flutter-3.50.0/bin/flutter bash scripts/install-ios-release.sh --build-only
 ```
 
-这是临时 SDK，可能被系统清理；长期使用建议将 Flutter 安装到自己的开发工具目录。
+This is a temporary SDK that may be cleaned up by the system. For long-term use, we recommend installing Flutter into your own development tools directory.
 
-iOS 工程：`ios/Runner.xcworkspace`。Android 工程：`android/`。Bundle ID 为 `com.heran.microduckApp`，与迁移前版本及官方协议版不同。
+iOS project: `ios/Runner.xcworkspace`. Android project: `android/`. Bundle ID: `com.heran.microduckApp`, which differs from the pre-migration version and the official protocol version.
 
-本机 Documents 目录为构建产物附加扩展属性，会导致 Flutter.framework 模拟器签名失败；本次将相同源码同步到 `/private/tmp/microduck-flutter-analysis` 构建，产物位于该目录 `build/ios/iphonesimulator/Runner.app`。中文路径还触发当前 Dart LSP 的初始化解析问题，静态分析也在该临时副本执行。临时副本不是源码主目录。
+The local Documents directory attaches extended attributes to build outputs, which causes simulator signing of Flutter.framework to fail. This time, the same source was synced to `/private/tmp/microduck-flutter-analysis` for building. The product is at `build/ios/iphonesimulator/Runner.app` in that directory. A Chinese path also triggers an initialization parsing issue in the current Dart LSP, so static analysis is also run on that temporary copy. The temporary copy is not the main source directory.
 
-## 本地模型
+## Local models
 
-`tool/convert_model.py` 把 `tool/microduck.glb` + `tool/web_kinematics.json` 导出为：
+`tool/convert_model.py` exports `tool/microduck.glb` + `tool/web_kinematics.json` to:
 
-- `assets/robot.mesh`：零位姿态的三角形（二次误差减面，绕序统一为法向朝外）；颜色字段高 8 位记录所属部件和“该舵机外壳驱动哪个关节”。
-- `assets/robot_joints.json`：每个部件的父子关系、关节支点与转轴，以及展示用站姿。
+- `assets/robot.mesh`: triangles in the zero pose (quadric-error mesh reduction, winding order unified so normals point outward). The high 8 bits of the color field record which part the item belongs to and "which joint the servo housing drives".
+- `assets/robot_joints.json`: parent-child relationships of each part, joint pivots and rotation axes, and the display standing pose.
 
-App 运行时做正运动学摆姿，用纯 Dart 的深度缓冲光栅化渲染（逐像素比较远近，不再有画家算法的穿模），点选也按像素精确命中。再生成：
+At runtime the app computes forward kinematics for the pose and renders with a pure-Dart depth-buffer rasterizer (per-pixel depth comparison, so there is no more clipping from the painter's algorithm). Tap selection is also pixel-accurate. To regenerate:
 
 ```bash
 uv run --python 3.12 --with trimesh --with numpy --with networkx --with scipy --with fast-simplification python tool/convert_model.py
 ```
 
-## 验证范围
+## Verification scope
 
-- 已验证 360×640、375×667、390×844 三种逻辑屏幕尺寸，完整方向按钮首屏可见。
-- 单元测试覆盖松手/过期反馈、原生 HTTP 认证与会话序号、分组舵机与切换清空目标。
-- iOS 模拟器已成功编译运行。Android 尚无 SDK/Java，未生成 APK；真实机器人和两端真机尚未验收。
-- iOS 仅允许必要局域网访问。Android release 保留系统 HTTPS 默认策略；现有 HTTP 网关正式发布前需配置可信 TLS，或明确限定机器人域名的网络安全规则。
-- Flutter 首版尚未恢复旧页面的 IMU 历史曲线、原始 JSON 查看功能；实时数值、ToF、标定、运动控制已迁移。
+- Verified on three logical screen sizes: 360×640, 375×667, and 390×844. All directional buttons are visible on the first screen.
+- Unit tests cover release/stale-feedback handling, native HTTP authentication and session sequence numbers, grouped servos, and clearing targets on switch.
+- The iOS simulator build and run succeeded. Android has no SDK/Java yet, so no APK has been produced. The real robot and real devices on both platforms have not been acceptance-tested.
+- iOS only allows the necessary LAN access. The Android release keeps the system default HTTPS policy. Before the existing HTTP gateway is officially released, trusted TLS must be configured, or network security rules must be set to explicitly limit the robot's domain.
+- The first Flutter version has not yet restored the old page's IMU history curve or raw JSON viewing. Live values, ToF, calibration, and motion control have been migrated.

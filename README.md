@@ -1,241 +1,243 @@
+*Unofficial English translation of the original README. [中文原文](README.zh-CN.md)*
+
 <div align="center">
 
 # hello-microduck
 
-**手把手做一只 MicroDuck**
-从买零件、打印外壳、焊接接线，到写系统、标定，一步一步来，每一步都有照片。
+**Build a MicroDuck step by step**
+From buying parts and 3D printing the shell, to soldering the wiring, writing the system and calibrating, one step at a time, with photos for every step.
 
-[**打开在线教程 →**](https://hello-microduck.pages.dev) ·
-[飞特 HD-1910 方案](https://hello-microduck.pages.dev/feetech/) ·
-[调试工具本机部署说明](https://hello-microduck.pages.dev/feetech/#local-debug)
+[**Open the online tutorial →**](https://hello-microduck.pages.dev) ·
+[Feetech HD-1910 plan](https://hello-microduck.pages.dev/feetech/) ·
+[Local debug tool setup guide](https://hello-microduck.pages.dev/feetech/#local-debug)
 
-[**下载本机调试包（含后台与飞特 FD）↧**](https://hello-microduck.pages.dev/downloads/hello-microduck-local.zip)
+[**Download the local debug package (includes backend and Feetech FD) ↧**](https://hello-microduck.pages.dev/downloads/hello-microduck-local.zip)
 
-<img src="docs/img/tool-connect.webp" alt="MicroDuck 标定工具：左边是 3D 模型，右边是连接步骤" width="820">
+<img src="docs/img/tool-connect.webp" alt="MicroDuck calibration tool: 3D model on the left, connection steps on the right" width="820">
 
 </div>
 
-> **非官方教程。**与 MicroDuck 官方团队 Pollen Robotics 无关，没有得到官方授权或认可。MicroDuck 是 Pollen Robotics 的[开源项目](https://github.com/pollen-robotics/microduck)，这里只写作者自己的装机经验和调试工具。
+> **Unofficial tutorial.** Not affiliated with, and not authorised or endorsed by, the official MicroDuck team at Pollen Robotics. MicroDuck is Pollen Robotics' [open-source project](https://github.com/pollen-robotics/microduck); this repository only contains the author's own build experience and debug tools.
 
-## 目录
+## Contents
 
-- [选一个方案](#选一个方案)
-- [飞特方案一共五步](#飞特方案一共五步)
-  - [第 1 步：准备材料和打印](#第-1-步准备材料和打印)
-  - [第 2 步：给舵机设-id](#第-2-步给舵机设-id)
-  - [第 3 步：主板、HAT 和接线](#第-3-步主板hat-和接线)
-  - [第 4 步：写入系统、通电](#第-4-步写入系统通电)
-  - [第 5 步：用调试工具标定](#第-5-步用调试工具标定)
-  - [调试工具功能说明](#调试工具功能说明)
-- [采购清单和价格](#采购清单和价格)
-- [手机 App（iOS / Android）](#手机-appios--android)
-- [还在补充](#还在补充)
-- [修改这个教程](#修改这个教程)
-- [第三方资料和署名](#第三方资料和署名)
+- [Choose a plan](#choose-a-plan)
+- [The Feetech plan in five steps](#the-feetech-plan-in-five-steps)
+  - [Step 1: Gather materials and print](#step-1-gather-materials-and-print)
+  - [Step 2: Set servo IDs](#step-2-set-servo-ids)
+  - [Step 3: Board, HAT and wiring](#step-3-board-hat-and-wiring)
+  - [Step 4: Flash the system and power on](#step-4-flash-the-system-and-power-on)
+  - [Step 5: Calibrate with the debug tool](#step-5-calibrate-with-the-debug-tool)
+  - [Debug tool features](#debug-tool-features)
+- [Shopping list and prices](#shopping-list-and-prices)
+- [Mobile app (iOS / Android)](#mobile-app-ios--android)
+- [Still in progress](#still-in-progress)
+- [Editing this tutorial](#editing-this-tutorial)
+- [Third-party materials and attribution](#third-party-materials-and-attribution)
 
-## 选一个方案
+## Choose a plan
 
-| 方案 | 状态 | 说明 |
+| Plan | Status | Notes |
 |---|---|---|
-| [飞特 HD-1910](https://hello-microduck.pages.dev/feetech/) | 可以开始 | 用飞特 HD-1910 舵机代替官方 XL330，舵机便宜好买，装配多几步 |
-| [官方 XL330](https://hello-microduck.pages.dev/xl330/) | 准备中 | 官方原版做法，装起来更简单 |
+| [Feetech HD-1910](https://hello-microduck.pages.dev/feetech/) | Ready to start | Uses Feetech HD-1910 servos instead of the official XL330. The servos are cheap and easy to buy, but assembly has a few more steps |
+| [Official XL330](https://hello-microduck.pages.dev/xl330/) | In preparation | The official original build; simpler to assemble |
 
-## 飞特方案一共五步
+## The Feetech plan in five steps
 
-五步在同一个长页面里连续阅读，目录和“继续”按钮直接定位，不用重新加载页面。
+The five steps are on one long page. Read them in order; the table of contents and the "Next" buttons jump straight to each section without reloading the page.
 
-| 步骤 | 做什么 | 要用到 |
+| Step | What to do | You'll need |
 |---|---|---|
-| 1 | [准备材料和打印](#第-1-步准备材料和打印) | 采购清单、3D 打印机 |
-| 2 | [给舵机设 ID](#第-2-步给舵机设-id) | TTL 调试板、Windows 电脑 |
-| 3 | [主板、HAT 和接线](#第-3-步主板hat-和接线) | 电烙铁、焊锡、万用表 |
-| 4 | [写入系统、通电](#第-4-步写入系统通电) | TF 卡读卡器、USB-C 数据线 |
-| 5 | [用调试工具标定](#第-5-步用调试工具标定) | 一台和 MicroDuck 同一 Wi-Fi 的电脑 |
+| 1 | [Gather materials and print](#step-1-gather-materials-and-print) | Shopping list, 3D printer |
+| 2 | [Set servo IDs](#step-2-set-servo-ids) | TTL debug board, Windows PC |
+| 3 | [Board, HAT and wiring](#step-3-board-hat-and-wiring) | Soldering iron, solder, multimeter |
+| 4 | [Flash the system and power on](#step-4-flash-the-system-and-power-on) | TF card reader, USB-C cable |
+| 5 | [Calibrate with the debug tool](#step-5-calibrate-with-the-debug-tool) | One computer on the same Wi-Fi as the MicroDuck |
 
-> **先读这一条：**飞特方案换了舵机，要先确认 HAT 的版本。原版 HAT 和飞特舵机的线序不同；推荐的飞特兼容版可以直接接飞特舵机线。不确定的地方，先停下来对照板上标注和接线图。
+> **Read this first:** The Feetech plan uses different servos, so check the HAT version first. The original HAT and Feetech servos have different wire pin orders; the recommended Feetech-compatible HAT can connect directly to Feetech servo cables. If you're unsure about anything, stop and check the labels on the board and the wiring diagram.
 
 ---
 
-### 第 1 步：准备材料和打印
+### Step 1: Gather materials and print
 
-先把零件买齐，再打印外壳，零件到手前就可以先开始打印。采购清单见下面的[采购清单和价格](#采购清单和价格)。
+Buy all the parts first, then print the shell. You can start printing before the parts arrive. See the [Shopping list and prices](#shopping-list-and-prices) below.
 
-| 耗材和零件 | 说明 |
+| Consumables and parts | Notes |
 |---|---|
-| 外壳和结构件 | 3D 打印，要打印适配 HD-1910 的版本（飞特和官方 XL330 的外形尺寸不一样） |
-| 软质零件 | 名字里带“软质”的（比如嘴部软垫）用 TPU，其余用普通硬质耗材 |
-| 颜色 | 随你喜欢，不影响功能 |
+| Shell and structural parts | 3D printed. Print the version fitted for HD-1910 (the Feetech and official XL330 have different outer dimensions) |
+| Soft parts | Parts with "soft" in the name, such as the mouth pad, use TPU; the rest use standard rigid filament |
+| Colour | Your choice; it doesn't affect function |
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="site/assets/img/amp2-servo-cables.jpg" alt="AMP2.0 舵机互连线规格参考" width="380"><br><sub><b>舵机互连线</b>：永成电子 AMP2.0，100 mm 特软硅胶 24#，双头反向</sub></td>
-<td width="50%" align="center"><img src="site/assets/img/screw-m2-5x6.jpg" alt="M2.5×6 十字圆头平尾自攻螺丝" width="380"><br><sub><b>连接螺丝</b>：碳钢发黑 M2.5×6 十字圆头平尾自攻，1 包 100 个足够</sub></td>
+<td width="50%" align="center"><img src="site/assets/img/amp2-servo-cables.jpg" alt="AMP2.0 servo interconnect cable spec reference" width="380"><br><sub><b>Servo interconnect cable</b>: Yongcheng Electronics AMP2.0, 100 mm extra-soft silicone 24#, double-ended reversed</sub></td>
+<td width="50%" align="center"><img src="site/assets/img/screw-m2-5x6.jpg" alt="M2.5×6 cross recessed pan head flat-tail self-tapping screw" width="380"><br><sub><b>Connecting screws</b>: blackened carbon steel M2.5×6 cross recessed pan head self-tapping; one pack of 100 is enough</sub></td>
 </tr>
 </table>
 
-> **线材不稳，也可能让鸭子走路卡顿、摔倒。**舵机随附线材可能出现丢包，所以建议另购连接可靠的互连线。出现卡顿时，也要同时排查供电、接触和总线状态。
+> **Unstable cables can also make the duck stutter or fall over.** The cables bundled with the servos can drop signal, so it's recommended to buy separate, reliable interconnect cables. If it stutters, also check the power supply, contacts and bus status.
 
-**打印文件：**[在 MakerWorld 查看并下载打印配置](https://makerworld.com.cn/zh/models/3289996-hello-microduck-shuang-zu-ji-qi-ya-fei-te-hd-1910#profileId-3888158)
+**Print files:** [View and download the print profile on MakerWorld](https://makerworld.com.cn/zh/models/3289996-hello-microduck-shuang-zu-ji-qi-ya-fei-te-hd-1910#profileId-3888158)
 
-这是 3MF 摆盘工程，可用支持 3MF 的切片软件打开。打印前核对打印机、耗材和切片设置，具体打印参数说明后续补充。
+This is a 3MF plate project and can be opened in any slicer that supports 3MF. Check your printer, filament and slicer settings before printing. Detailed print parameter notes will be added later.
 
-### 第 2 步：给舵机设 ID
+### Step 2: Set servo IDs
 
-15 颗舵机接在同一根线上，主板靠编号（ID）区分它们。新舵机出厂是同一个编号，所以**装之前要一颗一颗改好**。
+All 15 servos are on the same wire, and the board tells them apart by their number (ID). New servos ship with the same number, so **change each one's ID before installing it**.
 
-<img src="site/assets/img/lingying-ttl-adapter-a.png" alt="用于飞特舵机调试的灵影 TTL Adapter(A) 调试板" width="253">
+<img src="site/assets/img/lingying-ttl-adapter-a.png" alt="Lingying TTL Adapter(A) debug board for Feetech servo debugging" width="253">
 
-调试板选上图的 **灵影 TTL Adapter(A)**，需要 1 块，通过 USB 连接电脑，配合飞特 FD 软件设置舵机 ID。
+Use the **Lingying TTL Adapter(A)** shown above (you need 1). It connects to the computer via USB and works with the Feetech FD software to set servo IDs.
 
-**怎么设**
+**How to set them**
 
-先解压仓库 [tools/feetech/](tools/feetech/README.md) 中的官方 `FD1.9.8.5(250729).7z`，Windows 运行其中 `FD1985-250729/FD.exe`。**灵影 TTL Adapter(A) 可直接配合这个软件使用**：先确认 COM 口和舵机供电，再按下面步骤逐颗改 ID。Mac / Linux 的本机 SSH 后台与 FD 是不同程序，FD 的 Windows 软件包不能直接当作 macOS 应用运行。
+First, unzip the official `FD1.9.8.5(250729).7z` in the repository's [tools/feetech/](tools/feetech/README.md) folder. On Windows, run `FD1985-250729/FD.exe`. **The Lingying TTL Adapter(A) works directly with this software.** First confirm the COM port and servo power, then change the IDs one by one as follows. The local SSH backend and FD on Mac / Linux are different programs; the Windows FD package can't be run directly as a macOS app.
 
-1. **一次只接一颗舵机**，两颗同时接编号一样，软件分不清。
-2. 调试板接电脑 USB，舵机用反向调试线接到调试板上。
-3. 打开飞特调试软件，波特率选 1 Mbps，搜索舵机。新舵机出厂编号是 1。
-4. 把编号改成下表的数字，写入保存。
-5. 让舵机转到 `2048`（正中间），第 3 步装舵盘时要它在中间。
-6. 马上在舵机上贴纸写编号，拔下来，换下一颗。
+1. **Connect only one servo at a time.** Two servos with the same number connected together can't be told apart by the software.
+2. Connect the debug board to the computer by USB, and connect the servo to the debug board with the reverse debug cable.
+3. Open the Feetech debug software, set the baud rate to 1 Mbps, and search for servos. New servos ship with ID 1.
+4. Change the ID to the number in the table below, then write and save.
+5. Turn the servo to `2048` (centre). It needs to be centred when you fit the horn in step 3.
+6. Label the servo with its ID on a sticker right away, unplug it, and move on to the next one.
 
-**每颗舵机的编号**（按后视方向排布：MicroDuck 背对你；文中的“左／右”都是它自己的左右）
+**The ID for each servo** (viewed from behind: the MicroDuck faces away from you; "left/right" in this text refers to the robot's own left and right)
 
-|  | 左腿 | 头部 | 右腿 |
+|  | Left leg | Head | Right leg |
 |---|:---:|:---:|:---:|
-| 髋转向 | **20** | 脖子前后 **30** | **10** |
-| 髋侧摆 | **21** | 头部点头 **31** | **11** |
-| 髋前后 | **22** | 头部左右转 **32** | **12** |
-| 膝 | **23** | 头部侧歪 **33** | **13** |
-| 踝 | **24** | 嘴 **34** | **14** |
+| Hip yaw | **20** | Neck fore/aft **30** | **10** |
+| Hip roll | **21** | Head nod **31** | **11** |
+| Hip pitch | **22** | Head turn **32** | **12** |
+| Knee | **23** | Head tilt **33** | **13** |
+| Ankle | **24** | Mouth **34** | **14** |
 
-这套编号和官方 MicroDuck 一致，后面的系统和调试工具都按它来认舵机。
+This ID scheme matches the official MicroDuck, and the system and debug tools use it to identify the servos.
 
-**HD-1910-C001 的几个数字**（来自飞特规格书）
+**Key figures for HD-1910-C001** (from the Feetech spec sheet)
 
-| 项目 | 数值 |
+| Item | Value |
 |---|---|
-| 编号范围 | 0–253，出厂是 1 |
-| 通信速度 | 38400 bps – 1 Mbps，出厂是 1 Mbps |
-| 转动范围 | 360°，读数 0–4095 |
-| 中位 | 2048 |
-| 每一格 | 约 0.088° |
+| ID range | 0–253; ships as 1 |
+| Communication speed | 38400 bps – 1 Mbps; ships at 1 Mbps |
+| Rotation range | 360°, reading 0–4095 |
+| Centre | 2048 |
+| Per step | About 0.088° |
 
-### 第 3 步：主板、HAT 和接线
+### Step 3: Board, HAT and wiring
 
-这一步接摄像头、焊 ToF、看清舵机线序，最后把舵机装进身体。
+This step covers connecting the camera, soldering the ToF sensor, checking the servo pin order, and finally fitting the servos into the body.
 
-#### 3.1 摄像头接到主板
+#### 3.1 Connect the camera to the board
 
-轻轻掀起主板排线座上的卡扣，把排线插到底，再把卡扣压回去，轻拉一下排线不松就对了。
+Gently lift the latch on the board's ribbon connector, push the ribbon all the way in, then press the latch back down. If a light tug doesn't pull the ribbon out, it's seated correctly.
 
 <div align="center">
-<img src="site/assets/img/camera-to-zero3w.webp" alt="Radxa Camera 8M 219 摄像头用排线接到 Radxa ZERO 3W 主板" width="360"><br>
-<sub><b>图 1</b>：摄像头（左）用排线接到 ZERO 3W 主板（右）</sub>
+<img src="site/assets/img/camera-to-zero3w.webp" alt="Radxa Camera 8M 219 camera connected with a ribbon cable to the Radxa ZERO 3W board" width="360"><br>
+<sub><b>Figure 1</b>: camera (left) connected with a ribbon cable to the ZERO 3W board (right)</sub>
 </div>
 
-#### 3.2 焊 ToF
+#### 3.2 Solder the ToF sensor
 
-ToF（VL53L5X）是测距的“眼睛”，装在头上。用 SH1.0 4P 转杜邦线：杜邦那头焊到 ToF 模块上，SH1.0 那头插到 HAT 板上。
+The ToF (VL53L5X) is the "eye" that measures distance, mounted on the head. Use an SH1.0 4P-to-Dupont wire: solder the Dupont end to the ToF module, and plug the SH1.0 end into the HAT board.
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="site/assets/img/tof-wires-back.webp" alt="ToF 模块背面，红黑黄绿四根线焊在孔上" width="300"><br><sub><b>图 2</b>：背面，四根线焊在上面四个孔</sub></td>
-<td width="50%" align="center"><img src="site/assets/img/tof-front.webp" alt="ToF 模块正面，黑色的传感器窗口在中间" width="300"><br><sub><b>图 3</b>：正面，中间黑色的是传感器窗口，别弄脏</sub></td>
+<td width="50%" align="center"><img src="site/assets/img/tof-wires-back.webp" alt="Back of the ToF module, with red, black, yellow and green wires soldered to the holes" width="300"><br><sub><b>Figure 2</b>: back, four wires soldered to the four holes at the top</sub></td>
+<td width="50%" align="center"><img src="site/assets/img/tof-front.webp" alt="Front of the ToF module, with the black sensor window in the middle" width="300"><br><sub><b>Figure 3</b>: front. The black area in the middle is the sensor window; keep it clean</sub></td>
 </tr>
 </table>
 
-六个小孔从上到下这样接：
+The six small holes are wired as follows, top to bottom:
 
-| 线色 | ToF 孔位 | 接到 HAT 的 J5 |
+| Wire colour | ToF hole | Connects to HAT J5 |
 |---|---|---|
-| 🔴 红 | VIN | 2 号脚（3.3V） |
-| ⚫ 黑 | GND | 1 号脚（GND） |
-| 🟡 黄 | SCL | 4 号脚（SCL） |
-| 🟢 绿 | SDA | 3 号脚（SDA） |
-| 不接 | INT | — |
-| 不接 | LPn | — |
+| 🔴 Red | VIN | Pin 2 (3.3V) |
+| ⚫ Black | GND | Pin 1 (GND) |
+| 🟡 Yellow | SCL | Pin 4 (SCL) |
+| 🟢 Green | SDA | Pin 3 (SDA) |
+| Not connected | INT | — |
+| Not connected | LPn | — |
 
 <div align="center">
-<img src="site/assets/img/tof-pin-map.webp" alt="ToF 模块六个孔的标注图" width="440"><br>
-<sub><b>图 4</b>：ToF 六个孔的定义。只有六个小孔是电气连接，两个大孔是安装孔</sub>
+<img src="site/assets/img/tof-pin-map.webp" alt="Labelled diagram of the six holes on the ToF module" width="440"><br>
+<sub><b>Figure 4</b>: ToF six-hole pinout. Only the six small holes are electrical connections; the two large holes are mounting holes</sub>
 </div>
 
-> 不同批次的模块孔位顺序可能不同，焊之前按正面印的字核对一遍。LPn 不接线时，靠模块板上自带的上拉电阻。
+> Pin order may differ between module batches, so check it against the text printed on the front before soldering. If LPn isn't wired, the pull-up resistor on the module board handles it.
 
-#### 3.3 ToF 插到 HAT 的 J5
+#### 3.3 Plug the ToF into J5 on the HAT
 
-SH1.0 那头插到 **J5**，1 号脚在靠近 J6 的一侧。
+Plug the SH1.0 end into **J5**. Pin 1 is on the side nearer J6.
 
 <div align="center">
-<img src="site/assets/img/hat-j5-pins.webp" alt="HAT 板 J5 接口特写，标注脚位和线色" width="460"><br>
-<sub><b>图 5</b>：HAT 板上的 J5，1 号脚在 J6 一侧（图中左边）</sub>
+<img src="site/assets/img/hat-j5-pins.webp" alt="Close-up of the J5 connector on the HAT board, with pin positions and wire colours labelled" width="460"><br>
+<sub><b>Figure 5</b>: J5 on the HAT board. Pin 1 is on the J6 side (the left side in the image)</sub>
 </div>
 
-#### 3.4 看清舵机线序
+#### 3.4 Check the servo pin order
 
-舵机和原版 HAT 的 1、3 号脚定义是反的，所以原版 HAT 要用反向线（1 ↔ 3，2 ↔ 2）。**推荐的飞特兼容 HAT 按自己的兼容接口接，不要再照原版表额外反接。**
+The servo and the original HAT define pins 1 and 3 in opposite ways, so the original HAT needs a reverse cable (1 ↔ 3, 2 ↔ 2). **The recommended Feetech-compatible HAT connects according to its own compatible interface. Don't reverse the pins again based on the original table.**
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="site/assets/img/servo-pinout-spec.webp" alt="飞特 HD-1910-C001 规格书中的引脚定义" width="280"><br><sub><b>图 6</b>：舵机线序（飞特 HD-1910-C001 规格书）</sub></td>
-<td width="50%" align="center"><img src="site/assets/img/hat-servo-pins.webp" alt="原版 HAT 的 J13、J14 三针接口" width="340"><br><sub><b>图 7</b>：原版 HAT 的线序，框出的是 J13、J14</sub></td>
+<td width="50%" align="center"><img src="site/assets/img/servo-pinout-spec.webp" alt="Pin definitions from the Feetech HD-1910-C001 spec sheet" width="280"><br><sub><b>Figure 6</b>: servo pinout (Feetech HD-1910-C001 spec sheet)</sub></td>
+<td width="50%" align="center"><img src="site/assets/img/hat-servo-pins.webp" alt="The three-pin J13 and J14 connectors on the original HAT" width="340"><br><sub><b>Figure 7</b>: pinout of the original HAT. The boxed connectors are J13 and J14</sub></td>
 </tr>
 </table>
 
-| 脚位 | 舵机（AMP2.0-3P） | 原版 HAT（J13 / J14） |
+| Pin | Servo (AMP2.0-3P) | Original HAT (J13 / J14) |
 |:---:|---|---|
-| 1 | 信号 | GND |
-| 2 | 电源正（Vcc） | 电源正（+BATT） |
-| 3 | GND | 信号 |
+| 1 | Signal | GND |
+| 2 | Power positive (Vcc) | Power positive (+BATT) |
+| 3 | GND | Signal |
 
-> **上电前一定要确认：**断电，用万用表核对线两端的信号、电源和 GND。线材商品名里的“同向／反向”不能代替实际针脚核对；信号和 GND 接错，舵机不会回应。
+> **Before powering on, make sure:** switch off the power, and use a multimeter to check the signal, power and GND at both ends of the cable. Product names like "same-direction / reverse" on cables don't replace checking the actual pins. If the signal and GND are swapped, the servo won't respond.
 
-#### 3.5 按单 J13 方案接总线
+#### 3.5 Wire the bus with the single-J13 scheme
 
-这套接法只用 HAT 的 J13，J14 留空。头颈舵机、两条腿和 IMU 接到同一条三线总线上。
+This wiring uses only HAT J13; leave J14 empty. The head and neck servos, both legs, and the IMU are all connected on the same three-wire bus.
 
 <div align="center">
-<a href="site/assets/img/single-j13-wiring.png"><img src="site/assets/img/single-j13-wiring.png" alt="MicroDuck 单 J13 接线图：HAT J13 从嘴部 34 依次串联到 30，再到 dxl_hub，HUB 分接左右腿、IMU 和电池" width="760"></a><br>
-<sub><b>接线总图</b>：按后视方向排布，左腿 20–24 在图左，右腿 10–14 在图右。HAT 针脚为原版参考，点击可看原图</sub>
+<a href="site/assets/img/single-j13-wiring.png"><img src="site/assets/img/single-j13-wiring.png" alt="MicroDuck single-J13 wiring diagram: from HAT J13, the chain runs from mouth 34 through to 30, then to dxl_hub, which branches to the left and right legs, the IMU and the battery" width="760"></a><br>
+<sub><b>Overall wiring diagram</b>: viewed from behind. Left leg 20–24 is on the left of the diagram, right leg 10–14 on the right. HAT pin labels are from the original reference; click to view the original image</sub>
 </div>
 
-- **头颈：**`J13 → 34 → 33 → 32 → 31 → 30 → dxl_hub`
-- **两腿和 IMU：**HUB 分别接左腿 `20 → 21 → 22 → 23 → 24`、右腿 `10 → 11 → 12 → 13 → 14` 和 `IMU 200`
-- **电池：**2S 电池经 `banana_pcb` 引出 VIN 和 GND 两根线，接到 HUB 的电源输入焊盘
+- **Head and neck:** `J13 → 34 → 33 → 32 → 31 → 30 → dxl_hub`
+- **Two legs and IMU:** the HUB connects to the left leg `20 → 21 → 22 → 23 → 24`, the right leg `10 → 11 → 12 → 13 → 14`, and `IMU 200`
+- **Battery:** the 2S battery goes through `banana_pcb`, which brings out VIN and GND wires; these connect to the HUB's power input pads
 
-#### 3.6 装舵机
+#### 3.6 Install the servos
 
-1. 按第 2 步的编号表，把每颗舵机装到对应的关节，贴纸上的编号要和位置对上。
-2. 装舵盘之前，确认舵机还在 `2048` 中位，装的时候别转动舵机轴。
-3. 舵机线按上面的总图接，走线别被关节夹住。
+1. Using the ID table from step 2, install each servo in its matching joint. The sticker number must match the position.
+2. Before fitting the horn, confirm the servo is at the `2048` centre, and don't turn the servo shaft while fitting.
+3. Route the servo cables according to the overall wiring diagram above, and make sure no joint pinches them.
 
-装偏了也能救：第 5 步的调试工具会提示你，并告诉你怎么拆下来转回 2048。
+If you install a servo in the wrong position, it can be fixed: the step 5 debug tool will tell you, and show you how to take it off and turn it back to 2048.
 
-### 第 4 步：写入系统、通电
+### Step 4: Flash the system and power on
 
-把系统写进 TF 卡，插到主板上，再从正确的 C 口接电。
+Write the system to the TF card, insert the card into the board, then power it from the correct C port.
 
-1. **写入系统：**TF 卡插到读卡器，用 Armbian Imager 选系统镜像，选对盘符，写完并校验通过再拔卡。*（适配这套硬件的镜像还在整理，见[还在补充](#还在补充)。）*
-2. **插 TF 卡：**卡槽在主板背面，**金属触点朝向电路板，印字的一面朝外**，推到底（见上面的图 1，右侧主板下端露出的红灰色卡就是 TF 卡）。
-3. **接电：**主板上有两个 USB-C 口，**靠近 TF 卡、印着 `USB_OTG` 和 `5V IN` 的那个**才是供电和调试接口，印着 `USB3` 的不用来供电。线要能传数据，只能充电的线连不上电脑。
-4. **第一次开机**比较慢，等一两分钟。
-5. 如果要用无线手柄，让 MicroDuck 连 **5 GHz** Wi-Fi，2.4 GHz 可能和手柄互相干扰（经验来自 [kissqy 的飞特版常见问题](https://github.com/kissqy/Microduck-kissqy/blob/main/docs/MICRODUCK-FAQ.md)）。
+1. **Write the system:** insert the TF card into the reader, select the system image in Armbian Imager, choose the correct drive, and only remove the card after writing and verification pass. *(An image adapted to this hardware is still being prepared; see [Still in progress](#still-in-progress).)*
+2. **Insert the TF card:** the card slot is on the back of the board. **With the metal contacts facing the circuit board and the printed side facing out**, push it all the way in. See Figure 1 above; the red-grey card sticking out of the lower edge of the board on the right is the TF card.
+3. **Power:** the board has two USB-C ports. **Use the one near the TF card, labelled `USB_OTG` and `5V IN`**; that is the power and debug port. The port labelled `USB3` is not for power. The cable must carry data. A charge-only cable won't connect to the computer.
+4. **The first boot is slow.** Wait a minute or two.
+5. To use a wireless gamepad, connect the MicroDuck to a **5 GHz** Wi-Fi network. 2.4 GHz can interfere with the gamepad (this experience comes from [kissqy's FAQ for the Feetech version](https://github.com/kissqy/Microduck-kissqy/blob/main/docs/MICRODUCK-FAQ.md)).
 
-### 第 5 步：用调试工具标定
+### Step 5: Calibrate with the debug tool
 
-实机标定需要先在自己的电脑上安装、启动与机器人固件匹配的调试服务，再打开本机地址，由本地服务连接 MicroDuck。每个舵机装得都有一点不一样，标定就是告诉它各关节的“正中间”在哪。
+To calibrate the real robot, first install and start, on your own computer, the debug service that matches the robot firmware. Then open the local address, and the local service connects to the MicroDuck. Every servo is fitted slightly differently; calibration tells the robot where each joint's "centre" is.
 
-**本机中控台启动后，七步标定向导直接进入 [SSH 实机模式](backend/README.md)。** 右上角「体验演示」在同一个向导里切换到模拟数据。支持 SSH、总线/IMU 原始反馈、标定与运动模式一键切换、测方向、单关节和批量标定、标定备份与恢复、IMU 安装确认、卸力及拆下舵盘后的单颗回中位；不包含机器人固件，也不提供行走策略启用。
+**Once the local control console starts, the seven-step calibration wizard goes straight into [SSH real-robot mode](backend/README.md).** The "Try the demo" button at the top right switches the same wizard to simulated data. It supports SSH, raw bus/IMU feedback, one-click switching between calibration and motion modes, direction testing, single-joint and batch calibration, calibration backup and restore, IMU mounting confirmation, releasing torque, and centring a single servo after its horn has been removed. It does **not** include the robot firmware and does **not** enable walking policies.
 
-**下载部署：**完整解压[本机调试包](https://hello-microduck.pages.dev/downloads/hello-microduck-local.zip)，安装 Python 3.9+。macOS 双击 `start.command`（或执行 `bash start.command`），Windows 双击 `start.cmd`（需 Python Launcher），Linux 执行 `bash start.command`。首次启动联网安装 Paramiko，随后打开 <http://127.0.0.1:8098/>。在首页填写机器人 SSH 地址、密码或使用已配置的密钥，再点击「连接并读取状态」。
+**Deployment:** fully unzip the [local debug package](https://hello-microduck.pages.dev/downloads/hello-microduck-local.zip), and install Python 3.9+. On macOS, double-click `start.command` (or run `bash start.command`). On Windows, double-click `start.cmd` (requires the Python Launcher). On Linux, run `bash start.command`. The first launch installs Paramiko over the internet, then open <http://127.0.0.1:8098/>. On the home page, enter the robot's SSH address and password (or use a configured key), then click "Connect and read status".
 
-**连接失败时，先确认机器人主板已通电并完成启动。** 检查电脑与机器人的局域网连接和机器人当前 IP，再根据提示检查 SSH 端口、认证或 robotd。[网页教程的连接排查](https://hello-microduck.pages.dev/feetech/#ssh-troubleshooting)
+**If the connection fails, first confirm the robot's board is powered on and has finished booting.** Check the LAN connection between your computer and the robot and the robot's current IP, then follow the prompts to check the SSH port, authentication, or robotd. [Connection troubleshooting in the web tutorial](https://hello-microduck.pages.dev/feetech/#ssh-troubleshooting)
 
-机器人需已有支持 `robot.busStatus` / `robot.busCommand` 的飞特版 robotd，默认 socket `/run/robotd.sock`；标定写入要求机器人处于 `commissioning` 模式，可在页面里切换。首次 SSH 连接需核对主机指纹；密码只留在本机后台的内存里，不写入浏览器或文件。**本次完成协议夹具与自动测试，尚未进行真实机器人验收**，先核对固件和只读反馈再操作。摄像头、ToF、手柄与行走尚未接入本后台。
+The robot must already have a Feetech-version robotd that supports `robot.busStatus` / `robot.busCommand`, with the default socket `/run/robotd.sock`. Writing calibration requires the robot to be in `commissioning` mode, which you can switch to on the page. On the first SSH connection, verify the host fingerprint. Passwords stay only in the local backend's memory; they are not written to the browser or to any file. **This version has only been verified with protocol fixtures and automated tests; it has not yet been acceptance-tested on a real robot.** Check the firmware and the read-only feedback before operating. The camera, ToF, gamepad and walking are not yet connected to this backend.
 
-[在线七步预览](https://hello-microduck.pages.dev/tool/)使用同一套界面，仅提供模拟演示。
+[Online seven-step preview](https://hello-microduck.pages.dev/tool/) uses the same interface, with simulated demo data only.
 
-**在本机预览演示：**
+**Preview the demo on your own computer:**
 
 ```bash
 git clone https://github.com/heranhe/hello-microduck.git
@@ -244,182 +246,182 @@ python3 build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-在运行命令的电脑打开 <http://127.0.0.1:8000/tool/>；这是本地演示服务，仍不能调试实机。终端按 `Ctrl+C` 停止。实机调试入口见上方本机部署说明。
+On the computer running these commands, open <http://127.0.0.1:8000/tool/>. This is a local demo server and still cannot debug a real robot. Press `Ctrl+C` in the terminal to stop it. For real-robot debugging, see the local deployment instructions above.
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="docs/img/tool-check.webp" alt="标定工具检查步骤：15 颗舵机全部正常在线" width="400"><br><sub><b>检查</b>：15 颗舵机全部正常在线，有问题会直接告诉你 ID</sub></td>
-<td width="50%" align="center"><img src="docs/img/tool-pose.webp" alt="标定工具摆零位步骤" width="400"><br><sub><b>摆零位</b>：照屏幕把腿和头摆正，一次设一条腿，也可以一颗一颗设</sub></td>
+<td width="50%" align="center"><img src="docs/img/tool-check.webp" alt="Calibration tool check step: all 15 servos online" width="400"><br><sub><b>Check</b>: all 15 servos online. Any problem is reported directly, with its ID</sub></td>
+<td width="50%" align="center"><img src="docs/img/tool-pose.webp" alt="Calibration tool zero-pose step" width="400"><br><sub><b>Set zero pose</b>: follow the screen to position the legs and head. Set one leg at a time, or one servo at a time</sub></td>
 </tr>
 </table>
 
-工具里一共七步：
+The tool has seven steps in total:
 
-| # | 步骤 | 做什么 |
+| # | Step | What it does |
 |:---:|---|---|
-| 1 | 连接 | 填 MicroDuck 的地址，连上主控 |
-| 2 | 检查 | 15 颗舵机全部正常在线，哪颗有问题直接说出 ID |
-| 3 | 摆零位 | 摆正腿和头，设为零位；超出范围会提示拆下来转回 2048 |
-| 4 | 姿态传感器 | 扶正、前倾、左倾，各停一下 |
-| 5 | 摄像头 / ToF（可选） | 确认画面和距离变化，可单独跳过 |
-| 6 | 试站 | 让它慢慢站起来；局部有偏差可以只重标一颗，或按 0.1° / 0.5° 微调 |
-| 7 | 手柄（可选） | 连上手柄，学几个常用按键 |
+| 1 | Connect | Enter the MicroDuck's address and connect to the controller |
+| 2 | Check | All 15 servos online. If one has a problem, its ID is named directly |
+| 3 | Set zero pose | Position the legs and head and set zero. If a servo is out of range, you'll be told to take it off and turn it back to 2048 |
+| 4 | IMU | Hold upright, tilt forward, tilt left, pausing at each position |
+| 5 | Camera / ToF (optional) | Confirm the image and distance readings change. Can be skipped separately |
+| 6 | Test stand | Let it slowly stand up. For a local deviation, recalibrate just one servo, or fine-tune in 0.1° / 0.5° steps |
+| 7 | Gamepad (optional) | Connect the gamepad and learn a few common buttons |
 
-> **在线页面是演示版：**在线预览和本机的「体验演示」用模拟数据，标定和修正只在本次页面会话中保留，刷新后重置。**本机中控启动后默认是实机模式**，会读取并控制你的 MicroDuck，操作前先托住机身。
+> **The online page is a demo.** The online preview and the local "Try the demo" use simulated data. Calibration and corrections are only kept for the current page session and reset on refresh. **Once the local console starts, it defaults to real-robot mode.** It reads and controls your MicroDuck, so **hold the body steady before operating.**
 
-**训练实验室也需要先在本机安装、启动**，见 [microduck-lab-cloud 快速开始](https://github.com/heranhe/microduck-lab-cloud#quick-start)。
+**The training lab also needs to be installed and started locally first.** See the [microduck-lab-cloud quick start](https://github.com/heranhe/microduck-lab-cloud#quick-start).
 
-- **Mac M 系列 CPU 本地训练：**Apple Silicon Mac 可直接用 CPU 训练支持的动作，无需独立 NVIDIA 显卡，也无需 Google 登录。打开本地实验室，在“训练”里选动作并点击“CPU 训练”。
-- **Google Colab 云算力：**使用自己的 Google 账号，可尝试免费层提供的云算力，包括可用时的 T4 GPU。按项目说明选择兼容任务，也可在 [Colab 网页打开训练 Notebook](https://colab.research.google.com/github/heranhe/microduck-lab-cloud/blob/main/notebooks/microduck_train.ipynb)。免费资源和时长由 Google 动态分配，不保证可用，也没有固定免费小时数，详见 [Colab 官方 FAQ](https://research.google.com/colaboratory/faq.html)。
+- **Local training on Mac M-series CPUs:** Apple Silicon Macs can train supported motions directly on the CPU. No separate NVIDIA GPU is needed, and no Google login is needed. Open the local lab, choose a motion under "Training", and click "CPU training".
+- **Google Colab cloud compute:** with your own Google account, you can try the cloud compute in the free tier, including a T4 GPU when available. Choose a compatible task following the project instructions, or [open the training notebook in the Colab web app](https://colab.research.google.com/github/heranhe/microduck-lab-cloud/blob/main/notebooks/microduck_train.ipynb). Free resources and session length are allocated dynamically by Google and are not guaranteed. There is no fixed number of free hours. See the [official Colab FAQ](https://research.google.com/colaboratory/faq.html).
 
-本地与云端的可用任务不同，以实验室动作列表为准；飞特 HD-1910 和官方 XL330 需要对应的仿真与控制参数。
+Local and cloud have different available tasks; the lab's motion list is authoritative. The Feetech HD-1910 and the official XL330 each need their corresponding simulation and control parameters.
 
-### 调试工具功能说明
+### Debug tool features
 
-下面是工具里每一步的界面和用法。截图来自演示版（模拟数据）。顶部的步骤条可以点：点到还没解锁的步骤，会弹出对话框告诉你前面缺什么，并带你去补。
+Below are the interface and usage for each step of the tool. Screenshots come from the demo (simulated data). You can click the step bar at the top. Clicking a step that isn't unlocked yet opens a dialog telling you what's missing from earlier steps, and takes you there to complete them.
 
-#### 1–3　连接、检查、摆零位
+#### 1–3 Connect, check, set zero pose
 
-- **连接演示：**保留示例地址 `radxa@microduck.local`，密码留空，点击“模拟连接”。演示不发送 SSH 请求；真实连接请用本机中控的实机模式。
-- **检查：**读 15 颗舵机的编号和当前位置。全部在线显示“舵机全部正常在线”，有异常会直接点名是哪个 ID。点模型上的舵机或编号，可以单独高亮查看，其余变成半透明。
-- **摆零位：**按屏幕上的样子把左腿、右腿、头摆正，再点“设为零位”。可以整个部位一起设，也可以展开后一颗一颗设。如果某颗舵机在装配时被转过头、超出这个关节的范围，会提示你拆下来转回 `2048` 再装回去。
+- **Connection demo:** keep the example address `radxa@microduck.local`, leave the password empty, and click "Simulate connection". The demo sends no SSH request. For a real connection, use real-robot mode in the local console.
+- **Check:** reads the ID and current position of the 15 servos. When all are online, it shows "All servos online". If something is wrong, it names the ID directly. Click a servo on the model or its number to highlight it on its own; the rest turn semi-transparent.
+- **Set zero pose:** position the left leg, right leg and head as shown on screen, then click "Set zero". You can set a whole section at once, or expand it and set servos one by one. If a servo was turned during assembly beyond the joint's range, the tool will tell you to take it off, turn it back to `2048`, and reinstall it.
 
-#### 4　姿态传感器
+#### 4 IMU
 
-<img src="docs/img/tool-imu.webp" alt="姿态传感器校准：向前倾，让 MicroDuck 整体向前倾并停一下" width="720">
+<img src="docs/img/tool-imu.webp" alt="IMU calibration: lean forward, MicroDuck leaning forward as a whole and pausing" width="720">
 
-分三步：扶正、向前倾、向左倾，每一步按提示摆好姿势并停一下，工具记录一次读数。要在零位设好之后才能做。
+There are three steps: upright, tilt forward, tilt left. For each one, pose the robot as prompted and pause; the tool records one reading. This must be done after the zero pose is set.
 
-#### 5　摄像头与 ToF（可选）
+#### 5 Camera and ToF (optional)
 
-<img src="docs/img/tool-sensors.webp" alt="摄像头与 ToF：右侧是横屏的摄像头画面、下方的确认按钮和 8×8 ToF 深度矩阵" width="720">
+<img src="docs/img/tool-sensors.webp" alt="Camera and ToF: landscape camera image on the right, confirmation buttons below, and an 8×8 ToF depth matrix" width="720">
 
-- **摄像头：**横屏 1280×720 的画面，下方是“画面正常”和“有问题”两个按钮；看画面是否清楚、上下方向对不对。
-- **ToF：**右侧是 8×8 的深度矩阵，颜色从暖到冷表示从近到远，`x` 表示没测出来。先确认前方无遮挡，再把手挡在嘴前面约 10 厘米，距离变近就说明接对了。
-- 两项分别记录，可以只通过一个、跳过另一个，也可以点“跳过未检查项，继续”。这一步不是试站的前提，跳过之后可以在完成页补做。
+- **Camera:** a landscape 1280×720 image. Below it are "Image OK" and "Problem" buttons. Check that the picture is clear and the up/down orientation is correct.
+- **ToF:** on the right is an 8×8 depth matrix. Colours run from warm to cool, showing near to far; `x` means no reading. First make sure nothing blocks the front, then hold your hand about 10 cm in front of the mouth. If the distance reading drops, the wiring is correct.
+- The two items are recorded separately. You can pass one and skip the other, or click "Skip unchecked items and continue". This step is not required for the test stand, and you can come back to it from the completion page.
 
-#### 6　试站
+#### 6 Test stand
 
-<img src="docs/img/tool-try.webp" alt="试站：按下站起来后 MicroDuck 用 2 秒慢慢进入站姿" width="720">
+<img src="docs/img/tool-try.webp" alt="Test stand: after pressing stand up, the MicroDuck slowly enters the standing pose over 2 seconds" width="720">
 
-- 扶稳 MicroDuck 后点“站起来”，它会用 2 秒慢慢进入站姿。想先确认某颗舵机方向对不对，可以展开“先试动某一颗舵机”，这一项可选。
-- 站姿和屏幕上的模型对不上时，选“有偏差”，再选关节或部位：
-  - **小偏差：**单关节微调，步长 0.1° 或 0.5°，每颗最多调 ±3°。先“试用”，效果合适再“保存”，保存后重新试站。
-  - **零位摆错或拆装过：**重标这一颗，或整个部位重新摆零位。只替换选中的关节，其余 14 颗的结果保留。
-- “复查关节／微调已有标定”可以不走流程，直接回到关节查看。
+- Hold the MicroDuck steady and click "Stand up". It slowly enters the standing pose over 2 seconds. To check first that a particular servo turns in the right direction, expand "Test one servo first". This is optional.
+- If the stance doesn't match the model on screen, choose "Has deviation", then select a joint or section:
+  - **Small deviation:** fine-tune a single joint in 0.1° or 0.5° steps, up to ±3° per servo. Click "Try" first; if the result looks right, click "Save". After saving, test-stand again.
+  - **Wrong zero pose, or the parts were taken apart and reassembled:** recalibrate that servo, or set the zero pose for the whole section again. Only the selected joint is replaced; the results for the other 14 servos are kept.
+- "Review joints / fine-tune existing calibration" lets you skip the flow and go straight to viewing the joints.
 
-#### 7　手柄（可选）
+#### 7 Gamepad (optional)
 
-<img src="docs/img/tool-pad.webp" alt="手柄：3D 手柄模型和开始连接按钮，左侧 MicroDuck 做出行走姿势" width="720">
+<img src="docs/img/tool-pad.webp" alt="Gamepad: 3D gamepad model and Start connection button, with the MicroDuck in a walking pose on the left" width="720">
 
-让手柄进入配对模式，点“开始连接”，指示灯快闪就对了；连上以后学几个常用按键。不用手柄可以点“跳过，以后再说”。
+Put the gamepad into pairing mode and click "Start connection". The indicator should blink quickly, which means it's working. Once connected, learn a few common buttons. If you don't use a gamepad, click "Skip, later".
 
-> 演示里的标定、微调和检查结果都只在当前页面会话里保留，刷新后重置；刷新时如果有没保存的微调，会先提示。完整的交互规则在 [docs/calibration-interaction.md](docs/calibration-interaction.md)。
+> In the demo, the calibration, fine-tuning and check results are only kept for the current page session and reset on refresh. If you refresh while there are unsaved fine-tunes, you'll be prompted first. The full interaction rules are in [docs/calibration-interaction.md](docs/calibration-interaction.md).
 
 ---
 
-## 采购清单和价格
+## Shopping list and prices
 
-以下为一只 MicroDuck 需要的配件与数量。价格仅供参考，以店铺现价和规格为准，不含运费；线材按表内参考数量估算。
+The parts and quantities one MicroDuck needs are listed below. Prices are for reference only; check the shop's current price and specs. Shipping is not included. Cable quantities are estimates based on the reference counts in the tables.
 
-### 一、核心硬件
+### 1. Core hardware
 
-| 配件 | 需要数量 | 参考单价 | 参考金额 |
+| Part | Quantity needed | Reference unit price | Reference amount |
 |---|---:|---:|---:|
-| 飞特 HD-1910-C001 舵机 | 15 颗 | ¥83.00 | ¥1,245.00 |
-| Radxa ZERO 3W 2GB 主控 | 1 块 | ¥309.00 | ¥309.00 |
-| MicroDuck Robot HAT（推荐飞特兼容版） | 1 块 | ¥120.00 | ¥120.00 |
-| 32GB TF 卡 | 1 张 | ¥73.00 | ¥73.00 |
-| **小计** | | | **¥1,747.00** |
+| Feetech HD-1910-C001 servo | 15 | ¥83.00 | ¥1,245.00 |
+| Radxa ZERO 3W 2GB controller | 1 | ¥309.00 | ¥309.00 |
+| MicroDuck Robot HAT (recommended Feetech-compatible version) | 1 | ¥120.00 | ¥120.00 |
+| 32GB TF card | 1 | ¥73.00 | ¥73.00 |
+| **Subtotal** | | | **¥1,747.00** |
 
-### 二、传感器及音频
+### 2. Sensors and audio
 
-| 配件 | 需要数量 | 参考金额 |
+| Part | Quantity needed | Reference amount |
 |---|---:|---:|
-| VL53L5X V2 ToF 测距模块 | 1 块 | ¥49.50 |
-| 3525 腔体扬声器（4Ω 3W） | 1 个 | ¥3.08 |
-| 摄像头模块（Radxa Camera 8M 219，带排线） | 1 个 | ¥119.00 |
-| IMU 模块 | 1 个 | 计入下面的 PCB 套件 |
-| **小计** | | **¥171.58** |
+| VL53L5X V2 ToF ranging module | 1 | ¥49.50 |
+| 3525 cavity speaker (4Ω 3W) | 1 | ¥3.08 |
+| Camera module (Radxa Camera 8M 219, with ribbon cable) | 1 | ¥119.00 |
+| IMU module | 1 | Included in the PCB kit below |
+| **Subtotal** | | **¥171.58** |
 
-### 三、电路板及连接线
+### 3. Circuit boards and connection cables
 
-| 配件 | 需要数量 | 参考金额 |
+| Part | Quantity needed | Reference amount |
 |---|---|---:|
-| IMU + HUB + 电池接线 PCB 套件（含 IMU、dxl_hub、banana_pcb） | 1 套 | ¥89.00 |
-| 5264-3P 转 AMP2.0 反向调试线（设 ID 用） | 1 根 | ≈ ¥3.00 |
-| SH1.0 4P 转杜邦母头线 20 cm（接 ToF 用） | 按接线需求（参考 5 根） | ¥4.80 |
-| AMP2.0-3P 舵机互连线（建议另购） | 按布线确定（参考 16 根） | ≈ ¥25.76 |
-| **参考小计** | | **≈ ¥122.56** |
+| IMU + HUB + battery wiring PCB kit (includes IMU, dxl_hub, banana_pcb) | 1 set | ¥89.00 |
+| 5264-3P to AMP2.0 reverse debug cable (for setting IDs) | 1 | ≈ ¥3.00 |
+| SH1.0 4P to female Dupont cable, 20 cm (for the ToF) | As needed (reference: 5) | ¥4.80 |
+| AMP2.0-3P servo interconnect cable (recommended to buy separately) | Depends on routing (reference: 16) | ≈ ¥25.76 |
+| **Reference subtotal** | | **≈ ¥122.56** |
 
-互连线按参考单价 ¥1.61 × 16 根估算，实际长度与数量按走线确定。
+Interconnect cables are estimated at a reference unit price of ¥1.61 × 16. Actual lengths and quantities depend on routing.
 
-### 四、机械结构及紧固件
+### 4. Mechanical structure and fasteners
 
-| 配件 | 需要数量 | 参考金额 |
-|---|---|---:|
-| 6700 轴承 | 3 个（按 CAD BOM 核对） | |
-| ET2216 轴承 | 11 个（按 CAD BOM 核对） | |
-| 轴承合计 | 14 个 | ¥41.00 |
-| M2.5×6 十字圆头平尾自攻螺丝 | 1 包（100 个） | 待补充 |
-| 3D 打印结构件 | 1 套 | 未统计 |
-| **已知小计** | | **¥41.00** |
+| Part | Quantity needed | Reference amount |
+|---|---:|---:|
+| 6700 bearing | 3 (check against the CAD BOM) | |
+| ET2216 bearing | 11 (check against the CAD BOM) | |
+| Bearings total | 14 | ¥41.00 |
+| M2.5×6 cross recessed pan head self-tapping screw | 1 pack (100 pcs) | To be added |
+| 3D printed structural parts | 1 set | Not counted |
+| **Known subtotal** | | **¥41.00** |
 
-轴承型号和数量需按适配 HD-1910 的 CAD BOM 核对。
+Bearing models and quantities should be checked against the CAD BOM for the HD-1910 fit.
 
-### 五、必要调试工具
+### 5. Essential debug tools
 
-| 工具 | 需要数量 | 用途 | 参考金额 |
+| Tool | Quantity needed | Use | Reference amount |
 |---|---:|---|---:|
-| 灵影 TTL Adapter(A) 调试板 | 1 块 | 舵机 ID 编号、参数配置、调试 | ¥31.00 |
+| Lingying TTL Adapter(A) debug board | 1 | Servo ID assignment, parameter configuration, debugging | ¥31.00 |
 
-### 汇总
+### Summary
 
-| 类别 | 参考金额 |
+| Category | Reference amount |
 |---|---:|
-| 一、核心硬件 | ¥1,747.00 |
-| 二、传感器及音频 | ¥171.58 |
-| 三、电路板及连接线 | ≈ ¥122.56 |
-| 四、机械结构及紧固件 | ¥41.00 |
-| 五、必要调试工具 | ¥31.00 |
-| **已列项目参考合计** | **≈ ¥2,113.14** |
+| 1. Core hardware | ¥1,747.00 |
+| 2. Sensors and audio | ¥171.58 |
+| 3. Circuit boards and cables | ≈ ¥122.56 |
+| 4. Mechanical structure and fasteners | ¥41.00 |
+| 5. Essential debug tools | ¥31.00 |
+| **Total of listed items** | **≈ ¥2,113.14** |
 
-> 按装机需要的 15 颗舵机、摄像头 ¥119 和表内线材参考数量估算，不含运费；尚未计入螺丝、打印耗材、电池等未列价项目。另外需准备 TF 读卡器、电烙铁、焊锡和电脑。
+> Estimated from the 15 servos needed for the build, the ¥119 camera and the reference cable quantities in the tables; shipping not included. Screws, printing materials, the battery and other unpriced items are not yet included. You also need a TF card reader, a soldering iron, solder and a computer.
 
-### 推荐板卡
+### Recommended boards
 
-作者推荐从同一家店买 **HAT、IMU 转接板和香蕉电源板（banana_pcb）**，商品标题为“microduck开源机器鸭 kissqy开源仓库同款HAT加IMU TO DXL套件”，选**飞特兼容版本**：可直接兼容飞特舵机线，R33 电阻已优化，喇叭可直插。 [淘宝链接 ↗](https://e.tb.cn/h.jRVOJbCVQ9ESt2i?tk=dURX6YsSy3l)
+The author recommends buying the **HAT, IMU adapter board and banana power board (banana_pcb)** from the same shop. The listing title is "microduck open-source robot duck kissqy open-source repo same-model HAT plus IMU to DXL kit". Choose the **Feetech-compatible version**: it connects directly to Feetech servo cables, the R33 resistor has been optimised, and the speaker plugs in directly. [Taobao link ↗](https://e.tb.cn/h.jRVOJbCVQ9ESt2i?tk=dURX6YsSy3l)
 
-## Hello 固件预览版
+## Hello firmware preview
 
-[R3 V360 安装与构建](firmware/V360.md) 将 0.23.2 摄像头服务与 Hello 的原标定界面和像素校正结合，可安装到 R3 系统卡。
+[R3 V360 installation and build](firmware/V360.md) combines the 0.23.2 camera service with Hello's original calibration interface and pixel correction, and can be installed onto an R3 system card.
 
-[固件构建与使用说明](firmware/README.md)包含启动配置写入修复、统一默认密码，以及在主板上保存并应用的摄像头实际像素标定。[固件下载](https://github.com/heranhe/hello-microduck/releases)见 Release。新镜像仍需实机刷卡和反复重启验收。
+[Firmware build and usage notes](firmware/README.md) cover the startup-configuration write fix, a unified default password, and the camera's actual pixel calibration, which is saved and applied on the board. [Firmware downloads](https://github.com/heranhe/hello-microduck/releases) are on the Release page. New images still need to be flashed to real cards and tested with repeated reboots on real hardware.
 
-## 手机 App（iOS / Android）
+## Mobile app (iOS / Android)
 
-手机 App 源码统一维护在 [`mobile/`](mobile/README.md) 目录（基于 Flutter 实现，支持 iOS 与 Android），直接通过蓝牙、WebRTC 与 SSH 兼容固件通道，支持运动控制、3D 实时姿态、标定、传感器/摄像头实时视频与 R3 V360（自由探索、激光追踪、M4 面板）。
+The mobile app source code is maintained in the [`mobile/`](mobile/README.md) directory (built with Flutter, supports iOS and Android). It talks directly to compatible firmware over Bluetooth, WebRTC and SSH, and supports motion control, real-time 3D posture, calibration, live sensor and camera video, and R3 V360 (free exploration, laser tracking, M4 panel).
 
-iOS 真机部署与本机签名配置说明见 [`mobile/docs/iOS真机部署注意事项.md`](mobile/docs/iOS真机部署注意事项.md)。构建前请复制 `mobile/ios/Flutter/Signing.xcconfig.example` 为 `mobile/ios/Flutter/Signing.xcconfig` 并填入自己的 Apple Team ID（该文件已被 `mobile/.gitignore` 忽略，不要提交进仓库）。
+For iOS on-device deployment and local signing setup, see the [iOS on-device deployment notes](mobile/docs/iOS真机部署注意事项.md). Before building, copy `mobile/ios/Flutter/Signing.xcconfig.example` to `mobile/ios/Flutter/Signing.xcconfig` and fill in your own Apple Team ID. That file is ignored by `mobile/.gitignore`; do not commit it to the repository.
 
-## 还在补充
+## Still in progress
 
-- [x] 在 MakerWorld 发布飞特 HD-1910 版 3MF 摆盘
-- [ ] 打印参数说明
-- [ ] 适配这套硬件的系统镜像和下载地址
-- [ ] 螺丝价格、轴承装机数量（按 CAD BOM 核对）
-- [ ] 本机调试后台的真实机器人验收；摄像头、ToF 与手柄接入
-- [ ] 官方 XL330 方案的教程
+- [x] Publish the Feetech HD-1910 3MF plate on MakerWorld
+- [ ] Print parameter notes
+- [ ] System image and download link for this hardware
+- [ ] Screw prices; bearing counts for the build (check against the CAD BOM)
+- [ ] Real-robot acceptance testing of the local debug backend; camera, ToF and gamepad integration
+- [ ] Tutorial for the official XL330 plan
 
-## 修改这个教程
+## Editing this tutorial
 
-页面正文在 `src/pages/` 里，改完运行：
+Page content lives in `src/pages/`. After editing, run:
 
 ```bash
 python3 build.py
 ```
 
-在本机预览，然后打开 <http://localhost:8000>：
+To preview locally, then open <http://localhost:8000>:
 
 ```bash
 python3 -m http.server 8000 --directory site
@@ -427,44 +429,44 @@ python3 -m http.server 8000 --directory site
 
 ```text
 hello-microduck/
-├── build.py              生成网站：给正文套上页头、步骤导航和页脚
+├── build.py              Generates the site: wraps page content in the header, step navigation and footer
 ├── src/
-│   ├── style.css         网站样式
-│   └── pages/            每一页的正文
+│   ├── style.css         Site styles
+│   └── pages/            Content of each page
 ├── tool/
-│   └── calibration.html  调试工具（单文件）
-├── backend/              真实 SSH 后台与本机界面
-├── firmware/             Hello 固件与 R3 V360 加装包
-├── mobile/               手机 App（Flutter，支持 iOS / Android）
-├── tools/feetech/        官方 FD 软件原包、许可、灵影操作步骤
-├── start.command         macOS / Linux 启动器
-├── start.cmd             Windows 启动器
-├── docs/                 设计说明和 README 配图
-└── site/                 生成好的网站，直接部署这个目录
-    └── assets/img/       教程照片（已去掉位置等元数据）
+│   └── calibration.html  Debug tool (single file)
+├── backend/              Real SSH backend and local UI
+├── firmware/             Hello firmware and R3 V360 add-on package
+├── mobile/               Mobile app (Flutter, supports iOS / Android)
+├── tools/feetech/        Official FD software package, licence, Lingying operating steps
+├── start.command         macOS / Linux launcher
+├── start.cmd             Windows launcher
+├── docs/                 Design notes and README images
+└── site/                 Generated site; deploy this directory directly
+    └── assets/img/       Tutorial photos (location and other metadata removed)
 ```
 
-部署到 Cloudflare Pages：输出目录填 `site`，不需要构建命令。本地部署会先重新生成网站，再上传到 <https://hello-microduck.pages.dev>：
+To deploy to Cloudflare Pages, set the output directory to `site`; no build command is needed. Local deployment regenerates the site first, then uploads it to <https://hello-microduck.pages.dev>:
 
 ```bash
 npm ci
 npm run deploy
 ```
 
-需要 Wrangler 已登录且有 Cloudflare Pages 写权限。此项目使用直接上传，推送 GitHub 不会自动触发部署。
+This requires Wrangler to be logged in and to have Cloudflare Pages write permission. This project uses direct upload; pushing to GitHub does not trigger a deployment automatically.
 
-## 第三方资料和署名
+## Third-party materials and attribution
 
-- 调试工具里的 MicroDuck 3D 模型、关节范围、配色和地面网格算法来自 [pollen-robotics/microduck-simulator](https://huggingface.co/spaces/pollen-robotics/microduck-simulator) 和 [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck)，Apache-2.0。
-- 调试工具里的手柄 3D 模型基于 “[Xbox Elite Controller](https://sketchfab.com/3d-models/xbox-elite-controller-32aad0ff25f7446b8afe649ea3cc9e43)”，作者 [Rusfort](https://sketchfab.com/Rusfort)，[CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/)。已删除背部拨片和按键外层透明罩，去掉贴图和按键上的 logo。
-- 3D 渲染库 three.js（MIT）；字体 Anton 和 Noto Sans SC（SIL OFL）。
-- 飞特 FD 1.9.8.5 原始压缩包来自 [FTServo 官方仓库](https://gitee.com/ftservo/fddebug)，MIT，许可保留于 [tools/feetech/LICENSE](tools/feetech/LICENSE)。后台通过 Paramiko（LGPL-2.1）调用 SSH，依赖按各自许可使用。
-- 图 6 截自飞特 HD-1910-C001 产品规格书，图 7 截自 Robot HAT 的 PCB 工程。
-- “用 5 GHz Wi-Fi 避免和手柄干扰”的经验来自 [kissqy/Microduck-kissqy](https://github.com/kissqy/Microduck-kissqy)。
-- 文中出现的 MicroDuck、Xbox、飞特、GameSir 等名称归各自所有者，只用来说明兼容关系。
+- The MicroDuck 3D model, joint ranges, colour scheme and ground grid algorithm in the debug tool come from [pollen-robotics/microduck-simulator](https://huggingface.co/spaces/pollen-robotics/microduck-simulator) and [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck), Apache-2.0.
+- The gamepad 3D model in the debug tool is based on "[Xbox Elite Controller](https://sketchfab.com/3d-models/xbox-elite-controller-32aad0ff25f7446b8afe649ea3cc9e43)" by [Rusfort](https://sketchfab.com/Rusfort), [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/). The rear paddles and the transparent outer cover over the buttons were removed, and the texture and logos on the buttons were removed.
+- Three.js 3D rendering library (MIT); fonts Anton and Noto Sans SC (SIL OFL).
+- The original Feetech FD 1.9.8.5 archive comes from the [FTServo official repository](https://gitee.com/ftservo/fddebug), MIT. The licence is kept at [tools/feetech/LICENSE](tools/feetech/LICENSE). The backend calls SSH via Paramiko (LGPL-2.1); dependencies are used under their own licences.
+- Figure 6 is cropped from the Feetech HD-1910-C001 product spec sheet; Figure 7 is cropped from the Robot HAT PCB project.
+- The experience of "using 5 GHz Wi-Fi to avoid interference with the gamepad" comes from [kissqy/Microduck-kissqy](https://github.com/kissqy/Microduck-kissqy).
+- Names that appear in the text, such as MicroDuck, Xbox, Feetech and GameSir, belong to their respective owners and are used only to indicate compatibility.
 
-## 许可
+## License
 
-- **代码**（调试工具、本机后台、构建脚本、测试）：[Apache License 2.0](LICENSE)，和上游 [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck) 一致。
-- **教程内容**（文字、作者拍摄的照片、工具截图）：[CC BY 4.0](LICENSE-CONTENT.md)。转载、改编、商用都可以，注明出处即可。
-- **第三方文件**按各自许可使用，不在上面两项范围内。清单见 [LICENSE-CONTENT.md](LICENSE-CONTENT.md#不在-cc-by-40-范围内的文件)。
+- **Code** (debug tool, local backend, build scripts, tests): [Apache License 2.0](LICENSE), consistent with the upstream [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck).
+- **Tutorial content** (text, photos taken by the author, tool screenshots): [CC BY 4.0](LICENSE-CONTENT.md). Reproduction, adaptation and commercial use are all allowed, as long as you credit the source.
+- **Third-party files** are used under their own licences and are outside the two items above. For the list, see [LICENSE-CONTENT.md](LICENSE-CONTENT.md#不在-cc-by-40-范围内的文件).

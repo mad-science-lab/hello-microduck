@@ -1,56 +1,58 @@
-# Hello MicroDuck 固件 R1 预览版
+# Hello MicroDuck Firmware R1 Preview
 
-使用 R3 系统卡时，另见 [Hello R3 V360 加装包](V360.md)。
+> Unofficial English translation of the original. [中文原文](./README.zh-CN.md)
 
-本固件基于社区 `kissqy/Microduck-kissqy` 的 R1 系统镜像制作，适配 Radxa ZERO 3W 与该镜像对应的飞特 HD1910 装配。社区镜像基于 Pollen Robotics 官方 Microduck 0.15.1；这不是官方发布。
+If you use the R3 system card, see also the [Hello R3 V360 add-on package](V360.md).
 
-## 修改内容
+This firmware is based on the R1 system image of the community project `kissqy/Microduck-kissqy`, and is adapted for the Radxa ZERO 3W and the Feetech HD1910 assembly that matches that image. The community image is based on Pollen Robotics' official Microduck 0.15.1. This is not an official release.
 
-1. **Boot 配置写入修复**：自动应用社区源码中原先未进入发布包的 `repair-armbian-env.py`。Armbian USB 存储优化函数只在内容变化时写入启动配置，并使用同步、原子替换，降低重启或掉电时配置变空的风险。此项不保证修复供电、TF 卡或其他启动故障。
-2. **统一默认密码**：`radxa` 登录和首次配网热点均使用用户指定的统一密码；首次热点配网无需再设置新系统密码。登录密码哈希和热点派生密钥通过 GitHub Actions 加密 Secret 注入构建，源码不保存密码或派生密钥；刷卡后仍可自行用 `passwd` 更改系统密码。
-3. **摄像头实际像素标定**：方向 0/90/180/270°、左右/上下镜像、±45° 细调。先方向、再镜像、最后细调。变换在媒体分流前完成，WebRTC、原始 `media.frame`、截图、JPEG/H264 流和检测使用同一画面；元数据报告变换后的尺寸及 `rotate=0`，避免重复旋转。
+## Changes
 
-标定保存在 `/etc/robot/camera-calibration.json`，重启后继续读取。保存失败或摄像头重启失败时恢复原配置。细调保持画幅大小，可能产生黑边和裁切。变换后不继续发布传感器原始坐标系的相机内参；视觉定位应用需要重新标定内参。
+1. **Boot configuration write fix**: automatically applies the `repair-armbian-env.py` script, which was originally not included in the release package of the community source. The Armbian USB storage optimization function only writes the boot configuration when its contents change, and uses a synchronized, atomic replacement. This reduces the risk of the configuration becoming empty after a restart or power loss. This does not guarantee a fix for power, TF card, or other boot failures.
+2. **Unified default password**: the `radxa` login and the first-time Wi-Fi setup hotspot both use the unified password specified by the user. The first-time hotspot setup does not require setting a new system password. The login password hash and the hotspot-derived key are injected at build time through an encrypted GitHub Actions Secret. The source code does not store the password or derived key. After flashing the card, you can still change the system password yourself with `passwd`.
+3. **Camera pixel calibration**: rotation of 0/90/180/270°, left-right and up-down mirroring, and ±45° fine adjustment. Apply in this order: direction first, then mirroring, and finally fine adjustment. The transform is done before media splitting, so WebRTC, the raw `media.frame`, screenshots, the JPEG/H264 streams, and detection all use the same image. The metadata reports the transformed dimensions and `rotate=0`, which avoids rotating twice.
 
-基础镜像的运动服务仍为 R17 V164 / control.40；本次重新编译的是以 V167 源码为基础的 `mediad`，不声称整套运动固件已升级 V167。
+The calibration is saved to `/etc/robot/camera-calibration.json` and is still read after a restart. If saving fails or the camera fails to restart, the original configuration is restored. Fine adjustment keeps the frame size, and may produce black borders and cropping. After the transform, the camera intrinsics in the sensor's raw coordinate system are no longer published. Visual localization applications need to recalibrate the intrinsics.
 
-## 刷写与使用
+The motion service in the base image is still R17 V164 / control.40. What was recompiled this time is `mediad`, based on V167 source code. This does not claim that the whole motion firmware has been upgraded to V167.
 
-1. 从本项目 Release 下载 `hello-microduck-zero3w-r1-preview.img.xz` 和 `SHA256SUMS`，核对 SHA256。
-2. 使用 Armbian Imager 的自定义镜像功能刷入 TF 卡。刷卡会覆盖所选卡的数据。
-3. 开机后连接 `Microduck-kissqy` 热点，使用本次指定的统一默认密码；访问 `http://10.42.0.1:8088` 配置家庭 Wi-Fi。系统用户为 `radxa`，登录密码也使用同一默认密码。
-4. 电脑通过 SSH 建立标定后台通道，将 `机器人IP` 换成实际地址：
+## Flashing and use
+
+1. From this project's Release, download `hello-microduck-zero3w-r1-preview.img.xz` and `SHA256SUMS`, and verify the SHA256.
+2. Use the custom image feature of Armbian Imager to flash the TF card. Flashing overwrites all data on the selected card.
+3. After powering on, connect to the `Microduck-kissqy` hotspot using the unified default password specified for this release. Visit `http://10.42.0.1:8088` to configure your home Wi-Fi. The system user is `radxa`, and the login password is the same unified default password.
+4. Use SSH from your computer to set up the calibration backend tunnel. Replace `机器人IP` with the actual address:
 
    ```bash
    ssh -N -L 127.0.0.1:8091:127.0.0.1:8091 radxa@机器人IP
    ```
 
-5. 保持 SSH 窗口打开，在浏览器进入 `http://127.0.0.1:8091`，保存并应用标定。页面直接操作主板文件，不保存为浏览器预览设置。SSH 使用同一系统密码，后台服务只监听主板回环地址。
-6. 在原中控中重新连接摄像头，把原中控的**预览旋转设为 0°**。本固件默认对实际画面顺时针旋转 90°。
+5. Keep the SSH window open, open `http://127.0.0.1:8091` in your browser, and save and apply the calibration. The page operates the mainboard files directly and is not saved as a browser preview setting. SSH uses the same system password. The backend service only listens on the mainboard's loopback address.
+6. In the original controller, reconnect the camera and set the original controller's **preview rotation to 0°**. This firmware rotates the actual image 90° clockwise by default.
 
-像素变换有额外计算成本，上游曾测得高分辨率软件旋转会导致温度升高与降帧。本镜像默认使用现有固件支持的 `360p30`，建议先验证温度与实际帧率，再提高画质。
+The pixel transform has an extra computational cost. Upstream testing found that high-resolution software rotation caused temperature increases and frame drops. This image uses the `360p30` that the existing firmware supports by default. We recommend first verifying the temperature and actual frame rate before increasing the image quality.
 
-## 构建与验证
+## Build and verification
 
-GitHub Actions 的 `Hello firmware` 工作流会固定检出上游提交，应用补丁，执行 Linux 启动写入故障测试、标定持久化/恢复测试，以及真实 GStreamer 像素变换测试，编译 ARM64 `mediad` 后制作镜像。
+The `Hello firmware` GitHub Actions workflow checks out a pinned upstream commit, applies the patches, runs the Linux boot-write fault test, the calibration persistence/restore test, and a real GStreamer pixel-transform test. It then compiles the ARM64 `mediad` and builds the image.
 
-固定输入：
+Pinned inputs:
 
-- 源码：`kissqy/Microduck-kissqy@fc0cb40ad6c8da3628e0404abb45035b53bcbe16`
-- 基础镜像：`microduck-zero3w-0.15.1-R1.img.xz`
-- 基础镜像 SHA256：`75da978b5d56acd9e4146256431732381de84523bb683e4ab7ac9f0580a7bce5`
-- Rust：1.99.1；输出：AArch64 Linux ELF。
+- Source: `kissqy/Microduck-kissqy@fc0cb40ad6c8da3628e0404abb45035b53bcbe16`
+- Base image: `microduck-zero3w-0.15.1-R1.img.xz`
+- Base image SHA256: `75da978b5d56acd9e4146256431732381de84523bb683e4ab7ac9f0580a7bce5`
+- Rust: 1.99.1; output: AArch64 Linux ELF.
 
-镜像生成时检查启动文件、内核/设备树链接、密码哈希、配网页面、服务启用状态，在镜像自身用户态加载编译程序并检查插件，卸载后运行 ext4 只读检查。
+During image generation, the boot files, kernel/device-tree links, password hash, Wi-Fi setup page, and service enablement status are checked. The compiled program is loaded in the image's own userspace and its plugin is checked. After unmounting, a read-only ext4 check is run.
 
-**这是尚未经新镜像实机刷卡验收的预览版。** 软件测试、文件系统检查与动态库加载通过不能替代主板启动测试。刷卡后应确认：多次正常重启、合理受控的断电重启、网络与 SSH 恢复、标定保持、各画面消费者一致，以及温度/帧率。无法启动的现有卡不能靠用户态更新包自行修复，需要离线恢复或重刷。
+**This is a preview version that has not yet been acceptance-tested by flashing a new image on a real robot.** Passing software tests, file system checks, and dynamic library loading does not replace a mainboard boot test. After flashing, confirm: normal multiple restarts, reasonable controlled power-loss restarts, network and SSH recovery, calibration persistence, consistency across all image consumers, and temperature/frame rate. Existing cards that cannot boot cannot be repaired by a userspace update package; they need offline recovery or re-flashing.
 
-## 来源与许可
+## Sources and license
 
-保留社区与官方的许可边界。固件 Rust 工作区为 Apache-2.0；Armbian 启动脚本补丁为 GPL-2.0-only；基础镜像内社区原创配网、中控及部分模型按其原许可使用。本版本供个人非商业测试，不为上游内容重新授权。
+The community and official license boundaries are retained. The firmware Rust workspace is Apache-2.0. The Armbian boot script patch is GPL-2.0-only. The community-original provisioning pages, controller, and some models in the base image are used under their original licenses. This version is for personal, non-commercial testing and does not re-license any upstream content.
 
-- [社区项目与分项许可](https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE)
-- [社区镜像 R1 说明](https://github.com/kissqy/Microduck-kissqy/blob/main/docs/releases/public-image-r1.md)
-- [官方 Microduck](https://github.com/pollen-robotics/microduck)
+- [Community project and per-component licenses](https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE)
+- [Community image R1 notes](https://github.com/kissqy/Microduck-kissqy/blob/main/docs/releases/public-image-r1.md)
+- [Official Microduck](https://github.com/pollen-robotics/microduck)
 
-本目录新编写的标定代码、构建脚本及测试按 Apache-2.0 发布；对既有上游文件的修改沿用其相应许可。
+The calibration code, build scripts, and tests newly written in this directory are released under Apache-2.0. Modifications to existing upstream files follow their respective licenses.
